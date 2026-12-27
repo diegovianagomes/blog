@@ -1,0 +1,20 @@
+:root{color-scheme:dark;--ink:#eee8f8;--mut:#b7a9d4;--red:#ff9d94;--hair:#4b3b70;--bg:#1b1130;--on:#1b1130;--code:#251942;--tag:#33254f}
+article pre{color:var(--ink)!important}
+.fig [fill="#16202a"]{fill:var(--ink)}
+.fig [stroke="#16202a"]{stroke:var(--ink)}
+.fig [fill="#53616c"]{fill:var(--mut)}
+.fig [stroke="#53616c"]{stroke:var(--mut)}
+.fig [fill="#c22f27"]{fill:var(--red)}
+.fig [stroke="#c22f27"]{stroke:var(--red)}
+.fig [fill="#1c5f96"]{fill:#8cc8ff}
+.fig [stroke="#1c5f96"]{stroke:#8cc8ff}
+.fig [fill="#c6ced3"]{fill:#8374a8}
+.fig [stroke="#c6ced3"]{stroke:#8374a8}
+.fig [fill="#dce6eb"]{fill:#3a2a5e}
+.fig [fill="#fff"]{fill:var(--bg)}
+pre [style*="#D73A49"]{color:#ff9d94!important}
+pre [style*="#005CC5"]{color:#8cc8ff!important}
+pre [style*="#032F62"]{color:#a9dcc3!important}
+pre [style*="#6F42C1"]{color:#d3b3ff!important}
+pre [style*="#E36209"]{color:#ffc48a!important}
+pre [style*="#6A737D"]{color:#b0a2cf!important}

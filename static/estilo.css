@@ -1,4 +1,4 @@
-:root{--ink:#16202a;--mut:#53616c;--red:#c22f27;--hair:#c6ced3;--bg:#fbfcfc;--on:#fff;--code:#f2f5f6;--tag:#eaeff1;color-scheme:light dark}
+:root{--ink:#16202a;--mut:#53616c;--red:#c22f27;--hair:#c6ced3;--bg:#fbfcfc;--on:#fff;--code:#f2f5f6;--tag:#eaeff1;color-scheme:light}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 Barlow,sans-serif;padding:20px 20px 20px 56px}
 .folha{border:1.5px solid var(--ink);min-height:calc(100vh - 40px);display:flex;flex-direction:column}
@@ -10,7 +10,11 @@ a:hover{color:var(--red)}
 header .in{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-block:22px}
 header a{text-decoration:none;padding:6px 0}
 b{font-weight:600}
-nav{display:flex;gap:28px}
+nav{display:flex;align-items:center;gap:28px}
+.tema{display:none;width:44px;height:44px;margin:-8px -7px -8px -12px;padding:3px;border:0;background:none;color:inherit;cursor:pointer}
+.tema svg{display:block;height:38px;margin:auto}
+.tema:hover{color:var(--red)}
+.js .tema{display:block}
 nav [aria-current]{border-bottom:2px solid var(--red)}
 .lista.solta,.contato{padding:0;border-top:1.5px solid var(--ink);margin-bottom:72px}
 .contato{list-style:none}
@@ -102,26 +106,4 @@ article h1{font-size:2.1rem}
 .carimbo{width:100%;border-left:0;grid-template-columns:1fr auto}
 .carimbo div{padding:12px 18px}
 .carimbo div:first-child{border:0}
-}
-@media(prefers-color-scheme:dark){
-:root{--ink:#eee8f8;--mut:#b7a9d4;--red:#ff9d94;--hair:#4b3b70;--bg:#1b1130;--on:#1b1130;--code:#251942;--tag:#33254f}
-article pre{color:var(--ink)!important}
-.fig [fill="#16202a"]{fill:var(--ink)}
-.fig [stroke="#16202a"]{stroke:var(--ink)}
-.fig [fill="#53616c"]{fill:var(--mut)}
-.fig [stroke="#53616c"]{stroke:var(--mut)}
-.fig [fill="#c22f27"]{fill:var(--red)}
-.fig [stroke="#c22f27"]{stroke:var(--red)}
-.fig [fill="#1c5f96"]{fill:#8cc8ff}
-.fig [stroke="#1c5f96"]{stroke:#8cc8ff}
-.fig [fill="#c6ced3"]{fill:#8374a8}
-.fig [stroke="#c6ced3"]{stroke:#8374a8}
-.fig [fill="#dce6eb"]{fill:#3a2a5e}
-.fig [fill="#fff"]{fill:var(--bg)}
-pre [style*="#D73A49"]{color:#ff9d94!important}
-pre [style*="#005CC5"]{color:#8cc8ff!important}
-pre [style*="#032F62"]{color:#a9dcc3!important}
-pre [style*="#6F42C1"]{color:#d3b3ff!important}
-pre [style*="#E36209"]{color:#ffc48a!important}
-pre [style*="#6A737D"]{color:#b0a2cf!important}
 }
