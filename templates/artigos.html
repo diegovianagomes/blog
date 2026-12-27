@@ -3,9 +3,20 @@
 {% block nav_artigos %} aria-current="page"{% endblock nav_artigos %}
 {% block conteudo %}
 <h1>Artigos</h1>
-<ul class="artigos">
-{% for p in section.pages %}
-<li><a href="{{ p.path | safe }}"><h2 lang="{{ p.extra.idioma }}">{{ p.title }}</h2><span>{% if p.extra.idioma == "pt-BR" %}Português{% else %}Inglês{% endif %}</span><span>{{ p.extra.quando }}</span></a></li>
+<div class="materias">
+{% for area in section.extra.areas %}
+{% set_global tem = false %}
+{% for p in section.pages %}{% if p.extra.area == area %}{% set_global tem = true %}{% endif %}{% endfor %}
+{% if tem %}
+<details class="area" open><summary><h2>{{ area }}</h2></summary>
+<ul class="artigos ramo">
+{% for p in section.pages %}{% if p.extra.area == area %}
+<li><a href="{{ p.path | safe }}"><h3 lang="{{ p.extra.idioma }}">{{ p.title }}</h3><span>{% if p.extra.idioma == "pt-BR" %}Português{% else %}Inglês{% endif %}</span><span>{{ p.extra.quando }}</span></a></li>
+{% endif %}{% endfor %}
+</ul></details>
+{% else %}
+<div class="area vazia"><h2>{{ area }}</h2><span>em breve</span></div>
+{% endif %}
 {% endfor %}
-</ul>
+</div>
 {% endblock conteudo %}

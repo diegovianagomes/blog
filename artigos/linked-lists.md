@@ -1,6 +1,7 @@
 +++
 titulo = "Linked Lists"
 data = 2024-09-26
+area = "Ciência da Computação"
 idioma = "en"
 +++
 ### 1 - linked lists
@@ -9,7 +10,7 @@ A linked list is a type of data structure in which the elements are not stored i
 
 It forms a series of connected nodes, each of which stores data and the address of the next node.
 
-![[Pasted image 20240927170514.png]]
+![[linked-list.svg|Each node stores its data and the address of the next node.]]
 
 A linked list typically consists of two components
 
@@ -28,11 +29,11 @@ In a single linked list, each node has a reference to the next node in the seque
 
 Let's use everyday tasks as examples:
 
-![[Pasted image 20240927172111.png]]
+![[daily-routine.svg|A daily routine as a linked list.]]
 Each node represents a task for the day and the arrows on the nodes represent the order of the tasks.
 The start of the day is *head* which points to the first task of the day and the end of the day is *null*.
 With practical applications in mind, there is flexibility because it is easy to add and remove tasks at any point in the day, yet the tasks follow a natural order, reflecting the structure of the linked list.
-![[Pasted image 20240927172751.png]]
+![[add-remove-task.svg|Only the pointers in blue change. The dashed ones no longer exist.]]
 Without thinking about insertions or additions, we can implement our DailyRoutine as follows:
 
 We need to create a class for the Tasks node, which will have the task of the day the pointer to the next task:

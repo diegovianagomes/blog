@@ -1,6 +1,7 @@
 +++
 titulo = "How I Solved a Markdown and LaTeX Problem"
 data = 2025-07-09
+area = "Ciência da Computação"
 idioma = "en"
 +++
 ## The Promise and the Problem

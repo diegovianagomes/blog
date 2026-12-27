@@ -1,6 +1,7 @@
 +++
 titulo = "Basic Data Structures - Part 1"
 data = 2024-09-27
+area = "Ciência da Computação"
 idioma = "en"
 +++
 ### 1 - Linear Data Structure
@@ -15,7 +16,7 @@ What defines a static structure is that it has a fixed memory size and is easier
 
 An #Array is a series or list of variables in the memory block that have the same name and the same data type, but are differentiated with special numbers called #subscripts, also called #index. The index is a number that indicates the position of the item.
 For example, it can represent an employee ID list or a price list for items for sale
-![[Pasted image 20240927075536.png]]It is widely used in various applications, such as:
+![[array.svg|An array of prices. The index gives the position of each item.]]It is widely used in various applications, such as:
 
 - Storing data for processing
 - Implementation of data structures such as #Filas and #Pilas

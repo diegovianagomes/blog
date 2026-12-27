@@ -1,284 +1,300 @@
 {
- "materias": [
+ "areas": [
   {
-   "nome": "Orçamento de Obras",
-   "id": "orcamento-de-obras",
-   "apostilas": [
+   "nome": "Arquitetura",
+   "id": "arquitetura",
+   "materias": [
     {
-     "titulo": "Estruturas",
-     "descricao": "Quantitativos de concreto, aço e fôrmas com o SINAPI",
-     "slug": "estruturas",
-     "origem": "UNILAVRAS/Orçamento de Obras/apostila-estruturas.pdf",
-     "hash": "ecfbee96cd1e406734c4ddb050707bebc5a130fb44d70d315792471b9ba0b520",
-     "paginas": 30,
-     "capitulos": [
+     "nome": "Orçamento de Obras",
+     "id": "orcamento-de-obras",
+     "apostilas": [
       {
-       "titulo": "Introdução",
-       "pagina": 6
+       "titulo": "Estruturas",
+       "descricao": "Quantitativos de concreto, aço e fôrmas com o SINAPI",
+       "slug": "estruturas",
+       "origem": "UNILAVRAS/Orçamento de Obras/apostila-estruturas.pdf",
+       "hash": "ecfbee96cd1e406734c4ddb050707bebc5a130fb44d70d315792471b9ba0b520",
+       "paginas": 30,
+       "capitulos": [
+        {
+         "titulo": "Introdução",
+         "pagina": 6
+        },
+        {
+         "titulo": "Sistemas estruturais",
+         "pagina": 8
+        },
+        {
+         "titulo": "Os insumos do concreto armado",
+         "pagina": 12
+        },
+        {
+         "titulo": "A estrutura no SINAPI",
+         "pagina": 16
+        },
+        {
+         "titulo": "Formulação do levantamento",
+         "pagina": 19
+        },
+        {
+         "titulo": "Exercício resolvido: pilares",
+         "pagina": 23
+        },
+        {
+         "titulo": "Exercícios propostos",
+         "pagina": 28
+        },
+        {
+         "titulo": "Referências",
+         "pagina": 30
+        }
+       ]
       },
       {
-       "titulo": "Sistemas estruturais",
-       "pagina": 8
+       "titulo": "Revestimentos e acabamentos",
+       "descricao": "Quantitativos e orçamento com o SINAPI",
+       "slug": "revestimentos-e-acabamentos",
+       "origem": "UNILAVRAS/Orçamento de Obras/apostila-revestimentos.pdf",
+       "hash": "987f048fa0c11ec3b266d922d72bf67882960558bd2a77c5e7feb0dba56ee3ab",
+       "paginas": 35,
+       "capitulos": [
+        {
+         "titulo": "Introdução",
+         "pagina": 6
+        },
+        {
+         "titulo": "Os serviços de revestimento",
+         "pagina": 8
+        },
+        {
+         "titulo": "O SINAPI e a composição de custo unitário",
+         "pagina": 18
+        },
+        {
+         "titulo": "Formulação do levantamento de quantitativos",
+         "pagina": 22
+        },
+        {
+         "titulo": "Exercício resolvido: banheiro e fachada",
+         "pagina": 25
+        },
+        {
+         "titulo": "Exercícios propostos",
+         "pagina": 32
+        },
+        {
+         "titulo": "Referências",
+         "pagina": 34
+        }
+       ]
       },
       {
-       "titulo": "Os insumos do concreto armado",
-       "pagina": 12
+       "titulo": "Nível de desenvolvimento (LOD) em BIM",
+       "descricao": "Quanto confiar na geometria e na informação de cada elemento",
+       "slug": "nivel-de-desenvolvimento-lod-em-bim",
+       "origem": "UNILAVRAS/Orçamento de Obras/apostila-lod.pdf",
+       "hash": "0223caefe9b7ec22edc7359d65c61655e1d474cceb8ee4209da093257b605a97",
+       "paginas": 8,
+       "capitulos": [
+        {
+         "titulo": "Introdução",
+         "pagina": 1
+        },
+        {
+         "titulo": "O problema que o LOD resolve",
+         "pagina": 1
+        },
+        {
+         "titulo": "Origem e referências",
+         "pagina": 2
+        },
+        {
+         "titulo": "Desenvolvimento não é detalhe",
+         "pagina": 2
+        },
+        {
+         "titulo": "Os níveis, um a um",
+         "pagina": 3
+        },
+        {
+         "titulo": "O LOD é do elemento, não do modelo",
+         "pagina": 4
+        },
+        {
+         "titulo": "LOD e orçamento",
+         "pagina": 4
+        },
+        {
+         "titulo": "O LOD no Archicad",
+         "pagina": 5
+        },
+        {
+         "titulo": "O LOD no dia a dia profissional",
+         "pagina": 6
+        },
+        {
+         "titulo": "Questões de revisão",
+         "pagina": 7
+        },
+        {
+         "titulo": "Observações",
+         "pagina": 7
+        }
+       ]
       },
       {
-       "titulo": "A estrutura no SINAPI",
-       "pagina": 16
-      },
-      {
-       "titulo": "Formulação do levantamento",
-       "pagina": 19
-      },
-      {
-       "titulo": "Exercício resolvido: pilares",
-       "pagina": 23
-      },
-      {
-       "titulo": "Exercícios propostos",
-       "pagina": 28
-      },
-      {
-       "titulo": "Referências",
-       "pagina": 30
+       "titulo": "BIM 4D e 5D no Archicad",
+       "descricao": "O modelo que responde quando e quanto",
+       "slug": "bim-4d-e-5d-no-archicad",
+       "origem": "UNILAVRAS/Orçamento de Obras/Apostila-bim-4d-5d-archicad.pdf",
+       "hash": "71a9f6c6e6746c1f4c93bbcbede7bdb787ad023ad409a2240dfb51da288c3df7",
+       "paginas": 8,
+       "capitulos": [
+        {
+         "titulo": "Introdução",
+         "pagina": 1
+        },
+        {
+         "titulo": "O que é o 4D",
+         "pagina": 1
+        },
+        {
+         "titulo": "O que é o 5D e como ele se junta ao 4D",
+         "pagina": 2
+        },
+        {
+         "titulo": "Preparar o modelo no Archicad",
+         "pagina": 3
+        },
+        {
+         "titulo": "O 5D no Archicad",
+         "pagina": 3
+        },
+        {
+         "titulo": "O 4D no Archicad",
+         "pagina": 4
+        },
+        {
+         "titulo": "Um caso real: oito casas no litoral paulista",
+         "pagina": 5
+        },
+        {
+         "titulo": "Aplicação no dia a dia do arquiteto",
+         "pagina": 5
+        },
+        {
+         "titulo": "Observações",
+         "pagina": 6
+        },
+        {
+         "titulo": "Referências",
+         "pagina": 7
+        }
+       ]
       }
      ]
     },
     {
-     "titulo": "Revestimentos e acabamentos",
-     "descricao": "Quantitativos e orçamento com o SINAPI",
-     "slug": "revestimentos-e-acabamentos",
-     "origem": "UNILAVRAS/Orçamento de Obras/apostila-revestimentos.pdf",
-     "hash": "987f048fa0c11ec3b266d922d72bf67882960558bd2a77c5e7feb0dba56ee3ab",
-     "paginas": 35,
-     "capitulos": [
+     "nome": "Vivências",
+     "id": "vivencias",
+     "apostilas": [
       {
-       "titulo": "Introdução",
-       "pagina": 6
+       "titulo": "Apostila de ArchiCAD",
+       "descricao": "Cotas, rótulos, sobreposição gráfica e pranchas em PDF",
+       "slug": "apostila-de-archicad",
+       "origem": "UNILAVRAS/Vivencias/Apostila de ArchiCAD.tex",
+       "hash": "81dc08f4bcf0721d4dd463e0545121724c4ce21fe6a7473d482e198e977b6d79",
+       "paginas": 14,
+       "capitulos": [
+        {
+         "titulo": "Cotas automáticas",
+         "pagina": 3
+        },
+        {
+         "titulo": "Rótulos automáticos",
+         "pagina": 4
+        },
+        {
+         "titulo": "Sobreposição Gráfica, a ideia por trás",
+         "pagina": 5
+        },
+        {
+         "titulo": "Representar a planta como ilustração",
+         "pagina": 6
+        },
+        {
+         "titulo": "Otimizar combinações de Sobreposição Gráfica",
+         "pagina": 7
+        },
+        {
+         "titulo": "Canetas e camadas",
+         "pagina": 8
+        },
+        {
+         "titulo": "Mapa de Vistas e pranchas finais em PDF",
+         "pagina": 10
+        },
+        {
+         "titulo": "Temas para os próximos capítulos",
+         "pagina": 13
+        },
+        {
+         "titulo": "Glossário rápido",
+         "pagina": 13
+        },
+        {
+         "titulo": "Fontes",
+         "pagina": 14
+        }
+       ]
       },
       {
-       "titulo": "Os serviços de revestimento",
-       "pagina": 8
-      },
-      {
-       "titulo": "O SINAPI e a composição de custo unitário",
-       "pagina": 18
-      },
-      {
-       "titulo": "Formulação do levantamento de quantitativos",
-       "pagina": 22
-      },
-      {
-       "titulo": "Exercício resolvido: banheiro e fachada",
-       "pagina": 25
-      },
-      {
-       "titulo": "Exercícios propostos",
-       "pagina": 32
-      },
-      {
-       "titulo": "Referências",
-       "pagina": 34
-      }
-     ]
-    },
-    {
-     "titulo": "Nível de desenvolvimento (LOD) em BIM",
-     "descricao": "Quanto confiar na geometria e na informação de cada elemento",
-     "slug": "nivel-de-desenvolvimento-lod-em-bim",
-     "origem": "UNILAVRAS/Orçamento de Obras/apostila-lod.pdf",
-     "hash": "0223caefe9b7ec22edc7359d65c61655e1d474cceb8ee4209da093257b605a97",
-     "paginas": 8,
-     "capitulos": [
-      {
-       "titulo": "Introdução",
-       "pagina": 1
-      },
-      {
-       "titulo": "O problema que o LOD resolve",
-       "pagina": 1
-      },
-      {
-       "titulo": "Origem e referências",
-       "pagina": 2
-      },
-      {
-       "titulo": "Desenvolvimento não é detalhe",
-       "pagina": 2
-      },
-      {
-       "titulo": "Os níveis, um a um",
-       "pagina": 3
-      },
-      {
-       "titulo": "O LOD é do elemento, não do modelo",
-       "pagina": 4
-      },
-      {
-       "titulo": "LOD e orçamento",
-       "pagina": 4
-      },
-      {
-       "titulo": "O LOD no Archicad",
-       "pagina": 5
-      },
-      {
-       "titulo": "O LOD no dia a dia profissional",
-       "pagina": 6
-      },
-      {
-       "titulo": "Questões de revisão",
-       "pagina": 7
-      },
-      {
-       "titulo": "Observações",
-       "pagina": 7
-      }
-     ]
-    },
-    {
-     "titulo": "BIM 4D e 5D no Archicad",
-     "descricao": "O modelo que responde quando e quanto",
-     "slug": "bim-4d-e-5d-no-archicad",
-     "origem": "UNILAVRAS/Orçamento de Obras/Apostila-bim-4d-5d-archicad.pdf",
-     "hash": "71a9f6c6e6746c1f4c93bbcbede7bdb787ad023ad409a2240dfb51da288c3df7",
-     "paginas": 8,
-     "capitulos": [
-      {
-       "titulo": "Introdução",
-       "pagina": 1
-      },
-      {
-       "titulo": "O que é o 4D",
-       "pagina": 1
-      },
-      {
-       "titulo": "O que é o 5D e como ele se junta ao 4D",
-       "pagina": 2
-      },
-      {
-       "titulo": "Preparar o modelo no Archicad",
-       "pagina": 3
-      },
-      {
-       "titulo": "O 5D no Archicad",
-       "pagina": 3
-      },
-      {
-       "titulo": "O 4D no Archicad",
-       "pagina": 4
-      },
-      {
-       "titulo": "Um caso real: oito casas no litoral paulista",
-       "pagina": 5
-      },
-      {
-       "titulo": "Aplicação no dia a dia do arquiteto",
-       "pagina": 5
-      },
-      {
-       "titulo": "Observações",
-       "pagina": 6
-      },
-      {
-       "titulo": "Referências",
-       "pagina": 7
+       "titulo": "Apostila de ArchiCAD 2",
+       "descricao": "Cotas, especificações na planta e impressão em preto e branco",
+       "slug": "apostila-de-archicad-2",
+       "origem": "UNILAVRAS/Vivencias/Apostila de ArchiCAD 2.tex",
+       "hash": "4bd99941215b359e3058e76096f8d9325033fd6e68fca33657368dedd1481ab1",
+       "paginas": 13,
+       "capitulos": [
+        {
+         "titulo": "Como esta apostila foi feita",
+         "pagina": 3
+        },
+        {
+         "titulo": "Como cotar",
+         "pagina": 3
+        },
+        {
+         "titulo": "Como colocar rótulos de especificação na planta",
+         "pagina": 6
+        },
+        {
+         "titulo": "Como preparar a vista em preto e branco, padrão ABNT, para impressão",
+         "pagina": 8
+        },
+        {
+         "titulo": "Resumo em uma página",
+         "pagina": 13
+        },
+        {
+         "titulo": "Fontes",
+         "pagina": 13
+        }
+       ]
       }
      ]
     }
    ]
   },
   {
-   "nome": "Vivências",
-   "id": "vivencias",
-   "apostilas": [
-    {
-     "titulo": "Apostila de ArchiCAD",
-     "descricao": "Cotas, rótulos, sobreposição gráfica e pranchas em PDF",
-     "slug": "apostila-de-archicad",
-     "origem": "UNILAVRAS/Vivencias/Apostila de ArchiCAD.tex",
-     "hash": "81dc08f4bcf0721d4dd463e0545121724c4ce21fe6a7473d482e198e977b6d79",
-     "paginas": 14,
-     "capitulos": [
-      {
-       "titulo": "Cotas automáticas",
-       "pagina": 3
-      },
-      {
-       "titulo": "Rótulos automáticos",
-       "pagina": 4
-      },
-      {
-       "titulo": "Sobreposição Gráfica, a ideia por trás",
-       "pagina": 5
-      },
-      {
-       "titulo": "Representar a planta como ilustração",
-       "pagina": 6
-      },
-      {
-       "titulo": "Otimizar combinações de Sobreposição Gráfica",
-       "pagina": 7
-      },
-      {
-       "titulo": "Canetas e camadas",
-       "pagina": 8
-      },
-      {
-       "titulo": "Mapa de Vistas e pranchas finais em PDF",
-       "pagina": 10
-      },
-      {
-       "titulo": "Temas para os próximos capítulos",
-       "pagina": 13
-      },
-      {
-       "titulo": "Glossário rápido",
-       "pagina": 13
-      },
-      {
-       "titulo": "Fontes",
-       "pagina": 14
-      }
-     ]
-    },
-    {
-     "titulo": "Apostila de ArchiCAD 2",
-     "descricao": "Cotas, especificações na planta e impressão em preto e branco",
-     "slug": "apostila-de-archicad-2",
-     "origem": "UNILAVRAS/Vivencias/Apostila de ArchiCAD 2.tex",
-     "hash": "4bd99941215b359e3058e76096f8d9325033fd6e68fca33657368dedd1481ab1",
-     "paginas": 13,
-     "capitulos": [
-      {
-       "titulo": "Como esta apostila foi feita",
-       "pagina": 3
-      },
-      {
-       "titulo": "Como cotar",
-       "pagina": 3
-      },
-      {
-       "titulo": "Como colocar rótulos de especificação na planta",
-       "pagina": 6
-      },
-      {
-       "titulo": "Como preparar a vista em preto e branco, padrão ABNT, para impressão",
-       "pagina": 8
-      },
-      {
-       "titulo": "Resumo em uma página",
-       "pagina": 13
-      },
-      {
-       "titulo": "Fontes",
-       "pagina": 13
-      }
-     ]
-    }
-   ]
+   "nome": "Urbanismo",
+   "id": "urbanismo",
+   "materias": []
+  },
+  {
+   "nome": "Análise e Desenvolvimento de Sistemas",
+   "id": "analise-e-desenvolvimento-de-sistemas",
+   "materias": []
   }
  ]
 }

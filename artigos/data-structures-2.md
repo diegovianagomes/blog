@@ -1,6 +1,7 @@
 +++
 titulo = "Basic Data Structures - Part 2"
 data = 2024-09-28
+area = "Ciência da Computação"
 idioma = "en"
 +++
 ### 1.2 - Dynamic Data Structure
@@ -13,7 +14,7 @@ In a queue, the first one in is the first one out, implementing the *first-in, f
 The insertion operation of a queue is *Enqueue* or *Enfiler* and the deletion operation is *Dequeue* or *Defiler*, as in the *POP* operation *Dequeue* does not take any arguments from the element.
 
 The queue's *FIFO* policy makes it operate on a production line. The queue has *head* and *tail*, and when an element is queued it takes the position of *tail* and when we dequeue it is the first element in the *head* that leaves the queue.
-![[Pasted image 20240927101932.png]]
+![[circular-queue.svg|Shaded positions hold the elements of the queue. New elements are in blue.]]
 The example above is a circular queue with a fixed, circular size, meaning that when we reach the end of the array, we return to the beginning if there is space available The implementation uses an array $Q\left[1...15\right]$. The elements of the row appear only in the
 lightly shaded positions. The first row has 5 elements, located at $Q\left[10...14\right]$. The second row below is the new configuration
 after the ENQUEUE $Q\left(17\right)$, ENQUEUE $Q\left(3\right)$ and ENQUEUE $Q\left(5\right)$ calls. The third and final one is the configuration of the queue after the call DEQUEUE.$Q\left(15\right)$ which was previously the head of the queue and the new head has the key 6.
@@ -123,7 +124,7 @@ fila.mostrar()
 In a stack, the last one in (*Push*) is the first one out (*Pop*), implementing the *last-in, first-out* or *LIFO* policy.
 
 The insertion operation on the stack is commonly known as *PUSH* and the deletion operation as *POP*, alluding to physical stacks such as the stack of plates, where the order in which a plate is removed (*POP*) from the stack is inverse to the order in which it was placed (*PUSH*) on the stack, because only the top one is accessible.
-![[Pasted image 20240927095910.png]]
+![[stack.svg|Shaded positions hold the elements of the stack. New elements are in blue.]]
 In the example we have the implementation of an array of an "S" Stack with 4 initial elements $S\left[1...\text{S.top} \right]$. When $S.top=0$ our stack is empty. The top element is 9, then two "Push" calls are made, (S,17) and (S,3), giving the stack 6 elements and finally a "POP" call is made, removing (S,3) and leaving (S.17) as the last element of the stack.
 
 To implement a "Stack" class for this array in python we first define the array to store the elements, the maximum size of the stack and indicate the top of the stack, the "-1" indicates that the stack is empty.

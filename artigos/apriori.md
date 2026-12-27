@@ -1,6 +1,7 @@
 +++
 titulo = "Transactional Data Patterns with the Apriori Algorithm"
 data = 2025-07-09
+area = "Ciência da Computação"
 idioma = "en"
 +++
 Discovering frequent patterns in transactional databases is an essential task in data mining. One of the most traditional and widely used techniques for this purpose is the Apriori algorithm, which identifies sets of items that frequently appear together in transactions. In this article, we explore the application of Apriori on a simple database containing 10 shopping transactions in a supermarket, with a minimum support of 30%.

@@ -1,6 +1,7 @@
 +++
 titulo = "Fundamentos do Controle de Fluxo"
 data = 2025-08-21
+area = "Ciência da Computação"
 idioma = "pt-BR"
 +++
 # Estruturas de Controle

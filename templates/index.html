@@ -4,11 +4,15 @@
 {% set dados = load_data(path="data/apostilas.json") %}
 <h1>Aulas</h1>
 <div class="materias">
-{% for m in dados.materias %}
-<details class="mat"><summary><h2>{{ m.nome }}</h2><span>{{ m.apostilas | length }} {% if m.apostilas | length == 1 %}apostila{% else %}apostilas{% endif %}</span></summary>
+{% for area in dados.areas %}
+{% if area.materias | length > 0 %}
+<details class="area" id="{{ area.id }}" open><summary><h2>{{ area.nome }}</h2></summary>
+<div class="ramo">
+{% for m in area.materias %}
+<details class="mat"><summary><h3>{{ m.nome }}</h3><span>{{ m.apostilas | length }} {% if m.apostilas | length == 1 %}apostila{% else %}apostilas{% endif %}</span></summary>
 <ul class="lista" id="{{ m.id }}">
 {% for a in m.apostilas %}
-<li><div><h3>{{ a.titulo }}</h3><p>{{ a.descricao }}</p></div>
+<li><div><h4>{{ a.titulo }}</h4><p>{{ a.descricao }}</p></div>
 <span class="pg">{{ a.paginas }} páginas</span>
 <div class="ac"><a class="bt" href="/pdf/{{ a.slug }}.pdf" aria-label="Ler {{ a.titulo }}">Ler</a><a class="bt" href="/pdf/{{ a.slug }}.pdf" download aria-label="Baixar {{ a.titulo }}">Baixar</a></div>
 {% if a.capitulos | length > 0 %}
@@ -19,6 +23,11 @@
 </li>
 {% endfor %}
 </ul></details>
+{% endfor %}
+</div></details>
+{% else %}
+<div class="area vazia" id="{{ area.id }}"><h2>{{ area.nome }}</h2><span>em breve</span></div>
+{% endif %}
 {% endfor %}
 </div>
 {% endblock conteudo %}
