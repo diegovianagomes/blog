@@ -5,6 +5,21 @@
    "id": "arquitetura",
    "materias": [
     {
+     "nome": "BIM",
+     "id": "bim",
+     "apostilas": [
+      {
+       "titulo": "Introdução ao Bim",
+       "descricao": "Apostila de Introdução ao BIM",
+       "slug": "introducao-ao-bim",
+       "origem": "Site/Aulas/BIM/01_Introducao_ao_BIM.pdf",
+       "hash": "cb0b3ce89d6b9beb18afaffc242161e8668dd0768af9f41101c03a51eae6a6ca",
+       "paginas": 11,
+       "capitulos": []
+      }
+     ]
+    },
+    {
      "nome": "Orçamento de Obras",
      "id": "orcamento-de-obras",
      "apostilas": [
