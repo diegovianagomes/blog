@@ -2,12 +2,13 @@
 # requires-python = ">=3.11"
 # dependencies = ["pypdf>=5", "latex2mathml>=3.77"]
 # ///
-"""Monta o site a partir da nota UNILAVRAS/Site.md do Obsidian e publica.
+"""Monta o site a partir da nota Site/Site.md do Obsidian e publica.
 
   publicar            mostra o que mudou, pede confirmação e publica
   publicar --ver      monta e abre o site só neste computador
   publicar --montar   só monta, sem abrir e sem publicar
 """
+import datetime
 import hashlib
 import html
 import json
@@ -17,17 +18,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import tomllib
 import unicodedata
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 VAULT = Path(os.environ.get("SITE_VAULT", "C:/DEV/Ultrabrain")).resolve()
-PERMITIDA = VAULT / "UNILAVRAS"
+PERMITIDA = VAULT / "Site"
 NOTA = PERMITIDA / "Site.md"
+FONTES = PERMITIDA / "Artigos"
 DADOS = RAIZ / "data" / "apostilas.json"
 PDFS = RAIZ / "static" / "pdf"
-FONTES = RAIZ / "artigos"
 GERADOS = RAIZ / "content" / "artigos"
 RAMO = "master"
 # Nada que passe por uma pasta ou arquivo com estes trechos no nome é publicado.
@@ -52,17 +52,21 @@ def sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def validar(alvo):
+def validar(alvo, artigo=False):
     """Devolve o caminho do arquivo, ou recusa se ele não puder ir ao ar."""
     p = (VAULT / alvo).resolve()
     if not p.is_relative_to(PERMITIDA):
-        raise Erro(f"fora da pasta UNILAVRAS: {alvo}")
+        raise Erro(f"fora da pasta Site: {alvo}")
     rel = p.relative_to(PERMITIDA)
     for parte in rel.parts:
         for b in BLOQUEADOS:
             if b in sem_acento(parte):
                 raise Erro(f'bloqueado, porque "{parte}" contém "{b}": {alvo}')
-    if p.suffix.lower() not in (".pdf", ".tex"):
+    if artigo:
+        # As notas de alunos também são .md, então artigo só sai desta pasta.
+        if p.parent != FONTES.resolve() or p.suffix.lower() != ".md":
+            raise Erro(f"artigo precisa ser uma nota da pasta Site/Artigos: {alvo}")
+    elif p.suffix.lower() not in (".pdf", ".tex"):
         raise Erro(f"só PDF ou .tex podem ser publicados: {alvo}")
     if not p.is_file():
         raise Erro(f"arquivo não encontrado: {alvo}")
@@ -72,46 +76,84 @@ def validar(alvo):
 
 
 def ler_nota():
+    """Devolve as áreas de Aulas e as áreas de Artigos, na ordem da nota."""
     if not NOTA.is_file():
         raise Erro(f"não achei a nota {NOTA}")
-    areas, materias, erros, vistos, ids = [], [], [], set(), set()
-    for n, linha in enumerate(NOTA.read_text(encoding="utf-8").splitlines(), 1):
-        if m := re.match(r"(##|###)\s+(.+)", linha):
-            nome, s = m[2].strip(), slug(m[2])
-            if s in ids:
-                erros.append(f'linha {n}: nome repetido, "{nome}"')
-            ids.add(s)
-            if m[1] == "##":
-                materias = []
-                areas.append({"nome": nome, "id": s, "materias": materias})
-            elif not areas:
-                erros.append(f'linha {n}: a matéria "{nome}" precisa ficar abaixo de uma área, com ##')
-            else:
-                materias.append({"nome": nome, "id": s, "apostilas": []})
-        elif re.match(r"\s*[-*]\s", linha):
-            m = re.match(r"\s*[-*]\s+\[\[([^\]|]+)\|([^\]]+)\]\]\s*(.*)", linha)
-            if not m or not materias:
-                erros.append(f"linha {n}: use - [[caminho do arquivo|Título]] descrição, abaixo de uma matéria")
-                continue
-            try:
-                p = validar(m[1].strip())
-            except Erro as e:
-                erros.append(f"linha {n}: {e}")
-                continue
-            s = slug(m[2])
-            if s in vistos:
-                erros.append(f'linha {n}: título repetido, "{m[2]}"')
-            vistos.add(s)
-            materias[-1]["apostilas"].append(
-                {"titulo": m[2].strip(), "descricao": m[3].strip(), "slug": s,
-                 "origem": p.relative_to(VAULT).as_posix(), "hash": sha(p.read_bytes())})
+    aulas, artigos, erros, vistos, ids = [], [], [], set(), set()
+    parte, materias = None, []
+    for n, linha in enumerate(NOTA.read_text(encoding="utf-8-sig").splitlines(), 1):
+        try:
+            if m := re.match(r"(#{1,3})\s+(.+)", linha):
+                nome = m[2].strip()
+                s = slug(nome)
+                if m[1] == "#":
+                    if s not in ("aulas", "artigos"):
+                        raise Erro(f'título "{nome}" desconhecido, use # Aulas ou # Artigos')
+                    parte, materias = s, []
+                    continue
+                if not parte:
+                    raise Erro(f'"{nome}" precisa ficar abaixo de # Aulas ou de # Artigos')
+                if (parte, s) in ids:
+                    raise Erro(f'nome repetido, "{nome}"')
+                ids.add((parte, s))
+                if m[1] == "##":
+                    materias = []
+                    if parte == "aulas":
+                        aulas.append({"nome": nome, "id": s, "materias": materias})
+                    else:
+                        artigos.append({"nome": nome, "artigos": []})
+                elif parte == "artigos":
+                    raise Erro(f'"{nome}" usa ###, mas em Artigos só existe área, com ##')
+                elif not aulas:
+                    raise Erro(f'a matéria "{nome}" precisa ficar abaixo de uma área, com ##')
+                else:
+                    materias.append({"nome": nome, "id": s, "apostilas": []})
+            elif re.match(r"\s*[-*]\s", linha):
+                item = ler_linha_artigo(linha, artigos) if parte == "artigos" else ler_linha_apostila(linha, materias)
+                if (parte, item["slug"]) in vistos:
+                    raise Erro(f'repetido, "{item["titulo"]}"')
+                vistos.add((parte, item["slug"]))
+        except Erro as e:
+            erros.append(f"linha {n}: {e}")
     if erros:
         raise Erro("a nota Site.md tem problemas:\n  " + "\n  ".join(erros))
-    for a in areas:
+    for a in aulas:
         a["materias"] = [m for m in a["materias"] if m["apostilas"]]
-    if not any(a["materias"] for a in areas):
+    if not any(a["materias"] for a in aulas):
         raise Erro("a nota Site.md não lista nenhuma apostila")
-    return areas
+    if not any(a["artigos"] for a in artigos):
+        raise Erro("a nota Site.md não lista nenhum artigo")
+    return aulas, artigos
+
+
+def ler_linha_apostila(linha, materias):
+    m = re.match(r"\s*[-*]\s+\[\[([^\]|]+)\|([^\]]+)\]\]\s*(.*)", linha)
+    if not m or not materias:
+        raise Erro("use - [[caminho do arquivo|Título]] descrição, abaixo de uma matéria")
+    p = validar(m[1].strip())
+    item = {"titulo": m[2].strip(), "descricao": m[3].strip(), "slug": slug(m[2]),
+            "origem": p.relative_to(VAULT).as_posix(), "hash": sha(p.read_bytes())}
+    materias[-1]["apostilas"].append(item)
+    return item
+
+
+def ler_linha_artigo(linha, areas):
+    m = re.match(r"\s*[-*]\s+\[\[([^\]|]+)(?:\|([^\]]+))?\]\]\s*(.*?)\s*$", linha)
+    if not m or not areas:
+        raise Erro("use - [[nome da nota|Título]] dia/mês/ano, abaixo de uma área")
+    alvo = m[1].strip().removesuffix(".md") + ".md"
+    # O Obsidian escreve só o nome da nota quando ele não se repete.
+    p = validar(alvo if "/" in alvo else (FONTES / alvo).relative_to(VAULT).as_posix(), artigo=True)
+    data = None
+    if m[3]:
+        try:
+            data = datetime.datetime.strptime(m[3], "%d/%m/%Y").date().isoformat()
+        except ValueError:
+            raise Erro(f'data "{m[3]}" inválida, use dia/mês/ano, como 21/08/2025') from None
+    item = {"titulo": (m[2] or p.stem).strip(), "slug": slug(p.stem), "data": data,
+            "origem": p.relative_to(VAULT).as_posix(), "hash": sha(p.read_bytes())}
+    areas[-1]["artigos"].append(item)
+    return item
 
 
 def todas(areas):
@@ -159,65 +201,79 @@ def matematica(md):
     return "".join(p if i % 2 else fora(p) for i, p in enumerate(partes))
 
 
-def figura(nome, legenda, aviso):
-    """Desenhos em SVG ficam em artigos/figuras e entram direto na página."""
+def figura(nome, legenda):
+    """Desenhos em SVG ficam em Site/Artigos/figuras e entram direto na página."""
     f = FONTES / "figuras" / Path(nome).name
     if f.suffix != ".svg" or not f.is_file():
-        print(f"  aviso: figura não encontrada, {nome}")
-        return f'\n\n<p class="falta">{aviso}</p>\n\n'
-    svg = " ".join(f.read_text(encoding="utf-8").split())
+        raise Erro(f'a figura "{nome}" não pode ir ao ar. Use um desenho .svg da pasta Site/Artigos/figuras')
+    svg = " ".join(f.read_text(encoding="utf-8").split()).replace(' xmlns="http://www.w3.org/2000/svg"', "")
     fim = f"<figcaption>{html.escape(legenda)}</figcaption>" if legenda else ""
     return f'\n\n<figure class="fig"><div>{svg}</div>{fim}</figure>\n\n'
 
 
-def areas_de_artigos():
-    _, fm, _ = (GERADOS / "_index.md").read_text(encoding="utf-8").split("+++", 2)
-    return tomllib.loads(fm)["extra"]["areas"]
+def idioma(texto):
+    p = re.findall(r"[a-zà-ú]+", texto.lower())
+    pt = sum(x in ("de", "que", "uma", "para", "com", "não", "os", "em", "do", "da") for x in p)
+    en = sum(x in ("the", "of", "and", "to", "is", "that", "in", "with", "for", "this") for x in p)
+    return "en" if en > pt else "pt-BR"
 
 
-def ler_artigo(f):
-    _, fm, md = f.read_text(encoding="utf-8").split("+++", 2)
-    d = tomllib.loads(fm)
-    pt = d["idioma"] == "pt-BR"
-    if d.get("area") not in areas_de_artigos():
-        raise Erro(f"o artigo {f.name} precisa de uma area entre: " + ", ".join(areas_de_artigos()))
-    aviso = "Figura indisponível" if pt else "Figure unavailable"
-    md = matematica(md)
-    md = re.sub(r"!\[\[([^\]|]+)(?:\|([^\]]*))?\]\]", lambda m: figura(m[1].strip(), m[2] or "", aviso), md)
+def ler_artigo(a, area):
+    md = (VAULT / a["origem"]).read_text(encoding="utf-8-sig")
+    # Propriedades e comentários %% do Obsidian são privados e ficam fora do site.
+    md = re.sub(r"\A---\n.*?\n---(\n|\Z)", "", md, flags=re.S)
+    partes = re.split(r"(^```.*?^```[^\S\n]*$|`[^`\n]+`)", md, flags=re.S | re.M)
+    for i in range(0, len(partes), 2):
+        partes[i] = re.sub(r"%%.*?%%", "", partes[i], flags=re.S)
+        partes[i] = re.sub(r"(?<!!)\[\[(?:[^\]|]*\|)?([^\]|]+)\]\]", r"\1", partes[i])
+    a["idioma"] = idioma(" ".join(partes[::2]))
+    md = matematica("".join(partes))
+    try:
+        md = re.sub(r"!\[\[([^\]|]+)(?:\|([^\]]*))?\]\]", lambda m: figura(m[1].strip(), m[2] or ""), md)
+    except Erro as e:
+        raise Erro(f'no artigo "{a["titulo"]}", {e}') from None
     # Os títulos do texto começam em h2, porque o h1 é o título da página.
     partes = re.split(r"(^```.*?^```[^\S\n]*$)", md, flags=re.S | re.M)
     niveis = sorted({len(x) for p in partes[::2] for x in re.findall(r"^(#{1,6}) ", p, flags=re.M)})
     for i in range(0, len(partes), 2):
         partes[i] = re.sub(r"^(#{1,6}) ", lambda m: "#" * min(6, niveis.index(len(m[1])) + 2) + " ", partes[i], flags=re.M)
-    data = d["data"]
-    cab = {"title": d["titulo"], "date": str(data)}
-    linhas = [f"{k} = {json.dumps(v, ensure_ascii=False)}" for k, v in cab.items()]
-    linhas += ["[extra]", f'area = "{d["area"]}"', f'idioma = "{d["idioma"]}"', f'quando = "{MESES[data.month - 1]} {data.year}"']
+    data = datetime.date.fromisoformat(a["data"])
+    extra = {"area": area, "idioma": a["idioma"], "quando": f"{MESES[data.month - 1]} {data.year}"}
+    linhas = [f"{k} = {json.dumps(v, ensure_ascii=False)}" for k, v in (("title", a["titulo"]), ("date", a["data"]))]
+    linhas += ["[extra]"] + [f"{k} = {json.dumps(v, ensure_ascii=False)}" for k, v in extra.items()]
     return "+++\n" + "\n".join(linhas) + "\n+++\n" + "".join(partes)
 
 
-def desenho(areas):
+def desenho(areas, artigos):
     """A árvore do site, só com nomes e ordem."""
-    return [(a["nome"], [(m["nome"], [x["slug"] for x in m["apostilas"]]) for m in a["materias"]]) for a in areas]
+    return ([(a["nome"], [(m["nome"], [x["slug"] for x in m["apostilas"]]) for m in a["materias"]]) for a in areas],
+            [(a["nome"], [x["slug"] for x in a["artigos"]]) for a in artigos])
 
 
-def comparar(areas):
-    novas, antes, velhas = todas(areas), {}, None
-    if DADOS.exists():
-        d = json.loads(DADOS.read_text(encoding="utf-8"))
-        velhas = d.get("areas")
-        antes = {a["slug"]: a for m in d.get("materias") or todas(velhas) for a in m["apostilas"]}
-    agora = {a["slug"]: a for m in novas for a in m["apostilas"]}
-    r = [("nova", a["titulo"]) for s, a in agora.items() if s not in antes]
-    r += [("atualizada", a["titulo"]) for s, a in agora.items()
-          if s in antes and any(a[k] != antes[s].get(k) for k in ("hash", "titulo", "descricao", "origem"))]
-    r += [("retirada", a["titulo"]) for s, a in antes.items() if s not in agora]
-    if not r and (velhas is None or desenho(velhas) != desenho(areas)):
-        r.append(("reorganizada", "a ordem ou a divisão das matérias"))
+def comparar(areas, artigos):
+    d = json.loads(DADOS.read_text(encoding="utf-8")) if DADOS.exists() else {"areas": []}
+    velhos = d.get("artigos", [])
+    antes = {a["slug"]: a for m in todas(d["areas"]) for a in m["apostilas"]}
+    antes_art = {a["slug"]: a for x in velhos for a in x["artigos"]}
+    # Artigo sem data na nota fica com o dia em que foi publicado pela primeira vez.
+    for x in artigos:
+        for a in x["artigos"]:
+            a["data"] = a["data"] or antes_art.get(a["slug"], {}).get("data") or datetime.date.today().isoformat()
+
+    def diferenca(tipo, agora, antes, campos):
+        r = [(f"{tipo}, entrou", a["titulo"]) for s, a in agora.items() if s not in antes]
+        r += [(f"{tipo}, mudou", a["titulo"]) for s, a in agora.items()
+              if s in antes and any(a[k] != antes[s].get(k) for k in campos)]
+        return r + [(f"{tipo}, saiu", a["titulo"]) for s, a in antes.items() if s not in agora]
+
+    r = diferenca("apostila", {a["slug"]: a for m in todas(areas) for a in m["apostilas"]}, antes, ("hash", "titulo", "descricao", "origem"))
+    r += diferenca("artigo", {a["slug"]: a for x in artigos for a in x["artigos"]}, antes_art, ("hash", "titulo", "data", "origem"))
+    if not r and desenho(d["areas"], velhos) != desenho(areas, artigos):
+        r.append(("reorganizado", "a ordem ou a divisão do site"))
     return r, antes
 
 
-def montar(areas, antes):
+def montar(areas, artigos, antes):
     materias = todas(areas)
     PDFS.mkdir(parents=True, exist_ok=True)
     for m in materias:
@@ -239,21 +295,21 @@ def montar(areas, antes):
     for f in PDFS.glob("*.pdf"):
         if f.name not in usados:
             f.unlink()
-    prontos = {f.name: ler_artigo(f) for f in sorted(FONTES.glob("*.md"))}
+    prontos = {f"{a['slug']}.md": ler_artigo(a, x["nome"]) for x in artigos for a in x["artigos"]}
     for f in GERADOS.glob("*.md"):
         if f.name != "_index.md" and f.name not in prontos:
             f.unlink()
     for nome, texto in prontos.items():
         (GERADOS / nome).write_text(texto, encoding="utf-8", newline="\n")
-    gravar(areas)
+    gravar(areas, artigos)
     r = subprocess.run([zola(), "build"], cwd=RAIZ, capture_output=True, encoding="utf-8", errors="replace")
     if r.returncode:
         raise Erro("o Zola falhou:\n" + r.stdout + r.stderr)
 
 
-def gravar(areas):
+def gravar(areas, artigos):
     DADOS.parent.mkdir(exist_ok=True)
-    DADOS.write_text(json.dumps({"areas": areas}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    DADOS.write_text(json.dumps({"areas": areas, "artigos": artigos}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 
 def zola():
@@ -277,16 +333,21 @@ def main():
     if modo not in ("", "--ver", "--montar"):
         print(__doc__)
         return 2
-    areas = ler_nota()
-    mudancas, antes = comparar(areas)
-    print("No site:")
+    areas, artigos = ler_nota()
+    mudancas, antes = comparar(areas, artigos)
+    print("Aulas")
     for area in areas:
         print(f"  {area['nome']}" + ("" if area["materias"] else "  (sem apostilas)"))
         for m in area["materias"]:
             print(f"    {m['nome']}")
             for a in m["apostilas"]:
                 print(f"      {a['titulo']}  <-  {a['origem']}")
-    print("\nMudanças nas apostilas:" if mudancas else "\nNenhuma mudança nas apostilas.")
+    print("\nArtigos")
+    for x in artigos:
+        print(f"  {x['nome']}" + ("" if x["artigos"] else "  (sem artigos)"))
+        for a in x["artigos"]:
+            print(f"    {a['titulo']}  <-  {a['origem']}")
+    print("\nO que mudou:" if mudancas else "\nNada mudou na nota nem nos arquivos.")
     for tipo, t in mudancas:
         print(f"  {tipo}: {t}")
 
@@ -294,7 +355,7 @@ def main():
         ramo = git("branch", "--show-current")
         if ramo != RAMO:
             raise Erro(f'você está no ramo "{ramo}", e só o "{RAMO}" publica. Nada foi enviado.')
-        soltos = git("status", "--porcelain", "--", "artigos", "templates", "static", "content", "zola.toml", "public", "data")
+        soltos = git("status", "--porcelain", "--", "templates", "static", "content", "zola.toml", "public", "data")
         if soltos:
             print("\nOutras mudanças no site:\n" + soltos)
         elif not mudancas:
@@ -307,7 +368,7 @@ def main():
     # O modelo lê data/apostilas.json, então ele precisa existir antes do Zola rodar.
     anterior = DADOS.read_bytes() if DADOS.exists() else None
     try:
-        montar(areas, antes)
+        montar(areas, artigos, antes)
     except BaseException:
         if anterior is None:
             DADOS.unlink(missing_ok=True)
@@ -319,7 +380,7 @@ def main():
         subprocess.run([zola(), "serve", "--open"], cwd=RAIZ)
     if modo:
         return 0
-    caminhos = ["artigos", "templates", "static", "content", "zola.toml", "public", "data"]
+    caminhos = ["templates", "static", "content", "zola.toml", "public", "data"]
     git("add", "--", *caminhos)
     git("commit", "-m", "Atualiza o site", "--", *caminhos)
     git("push", "origin", RAMO)
