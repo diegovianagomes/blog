@@ -90,6 +90,9 @@ figcaption{margin-top:10px;font-size:.95rem;color:var(--mut)}
 @media(max-width:760px){
 body{padding:8px 8px 8px 16px}
 .in{padding:0 18px}
+header .in{position:relative;padding-inline:18px}
+nav{gap:clamp(12px,4.6vw,28px)}
+.tema{position:absolute;top:16px;right:11px;margin:0}
 h1{padding:20px 0}
 .lista{padding-left:0}
 .lista>li{grid-template-columns:1fr}
