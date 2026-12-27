@@ -12,7 +12,7 @@
        "titulo": "Estruturas",
        "descricao": "Quantitativos de concreto, aço e fôrmas com o SINAPI",
        "slug": "estruturas",
-       "origem": "UNILAVRAS/Orçamento de Obras/apostila-estruturas.pdf",
+       "origem": "Site/Aulas/Orçamento de Obras/apostila-estruturas.pdf",
        "hash": "ecfbee96cd1e406734c4ddb050707bebc5a130fb44d70d315792471b9ba0b520",
        "paginas": 30,
        "capitulos": [
@@ -54,7 +54,7 @@
        "titulo": "Revestimentos e acabamentos",
        "descricao": "Quantitativos e orçamento com o SINAPI",
        "slug": "revestimentos-e-acabamentos",
-       "origem": "UNILAVRAS/Orçamento de Obras/apostila-revestimentos.pdf",
+       "origem": "Site/Aulas/Orçamento de Obras/apostila-revestimentos.pdf",
        "hash": "987f048fa0c11ec3b266d922d72bf67882960558bd2a77c5e7feb0dba56ee3ab",
        "paginas": 35,
        "capitulos": [
@@ -92,7 +92,7 @@
        "titulo": "Nível de desenvolvimento (LOD) em BIM",
        "descricao": "Quanto confiar na geometria e na informação de cada elemento",
        "slug": "nivel-de-desenvolvimento-lod-em-bim",
-       "origem": "UNILAVRAS/Orçamento de Obras/apostila-lod.pdf",
+       "origem": "Site/Aulas/Orçamento de Obras/apostila-lod.pdf",
        "hash": "0223caefe9b7ec22edc7359d65c61655e1d474cceb8ee4209da093257b605a97",
        "paginas": 8,
        "capitulos": [
@@ -146,7 +146,7 @@
        "titulo": "BIM 4D e 5D no Archicad",
        "descricao": "O modelo que responde quando e quanto",
        "slug": "bim-4d-e-5d-no-archicad",
-       "origem": "UNILAVRAS/Orçamento de Obras/Apostila-bim-4d-5d-archicad.pdf",
+       "origem": "Site/Aulas/Orçamento de Obras/Apostila-bim-4d-5d-archicad.pdf",
        "hash": "71a9f6c6e6746c1f4c93bbcbede7bdb787ad023ad409a2240dfb51da288c3df7",
        "paginas": 8,
        "capitulos": [
@@ -202,7 +202,7 @@
        "titulo": "Apostila de ArchiCAD",
        "descricao": "Cotas, rótulos, sobreposição gráfica e pranchas em PDF",
        "slug": "apostila-de-archicad",
-       "origem": "UNILAVRAS/Vivencias/Apostila de ArchiCAD.tex",
+       "origem": "Site/Aulas/Vivências/Apostila de ArchiCAD.tex",
        "hash": "81dc08f4bcf0721d4dd463e0545121724c4ce21fe6a7473d482e198e977b6d79",
        "paginas": 14,
        "capitulos": [
@@ -252,7 +252,7 @@
        "titulo": "Apostila de ArchiCAD 2",
        "descricao": "Cotas, especificações na planta e impressão em preto e branco",
        "slug": "apostila-de-archicad-2",
-       "origem": "UNILAVRAS/Vivencias/Apostila de ArchiCAD 2.tex",
+       "origem": "Site/Aulas/Vivências/Apostila de ArchiCAD 2.tex",
        "hash": "4bd99941215b359e3058e76096f8d9325033fd6e68fca33657368dedd1481ab1",
        "paginas": 13,
        "capitulos": [
@@ -295,6 +295,65 @@
    "nome": "Análise e Desenvolvimento de Sistemas",
    "id": "analise-e-desenvolvimento-de-sistemas",
    "materias": []
+  }
+ ],
+ "artigos": [
+  {
+   "nome": "Arquitetura e Urbanismo",
+   "artigos": []
+  },
+  {
+   "nome": "Ciência da Computação",
+   "artigos": [
+    {
+     "titulo": "Fundamentos do Controle de Fluxo",
+     "slug": "controle-de-fluxo",
+     "data": "2025-08-21",
+     "origem": "Site/Artigos/controle-de-fluxo.md",
+     "hash": "491d2594327a0c7be3c8ccd3f2f1203fd8a982c5a44b11e3f062733fc3baeabf",
+     "idioma": "pt-BR"
+    },
+    {
+     "titulo": "Transactional Data Patterns with the Apriori Algorithm",
+     "slug": "apriori",
+     "data": "2025-07-09",
+     "origem": "Site/Artigos/apriori.md",
+     "hash": "b1c954aceb9778033f19cf87872e2c9bd0cceb21b1dee2dd636b0834cefdf03c",
+     "idioma": "en"
+    },
+    {
+     "titulo": "How I Solved a Markdown and LaTeX Problem",
+     "slug": "markdown-latex",
+     "data": "2025-07-09",
+     "origem": "Site/Artigos/markdown-latex.md",
+     "hash": "e0531339bed26793b60787a363e06bfbcf95140b84ddbea5fb0db14a8406adf2",
+     "idioma": "en"
+    },
+    {
+     "titulo": "Basic Data Structures - Part 2",
+     "slug": "data-structures-2",
+     "data": "2024-09-28",
+     "origem": "Site/Artigos/data-structures-2.md",
+     "hash": "f1b530380e98b2738485ecd3d348d2ca91d87a88f7a65e439a0f0b0b08ce467f",
+     "idioma": "en"
+    },
+    {
+     "titulo": "Basic Data Structures - Part 1",
+     "slug": "data-structures-1",
+     "data": "2024-09-27",
+     "origem": "Site/Artigos/data-structures-1.md",
+     "hash": "6e5b5f5e128ce36327bd48a310a19ca41724bde432ac4e8d19aa697232290ca6",
+     "idioma": "en"
+    },
+    {
+     "titulo": "Linked Lists",
+     "slug": "linked-lists",
+     "data": "2024-09-26",
+     "origem": "Site/Artigos/linked-lists.md",
+     "hash": "bce848dc045704f26b68d79efa1ec4605f6fdf85e92a19297c23e27f0a310a01",
+     "idioma": "en"
+    }
+   ]
   }
  ]
 }

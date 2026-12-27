@@ -2,9 +2,11 @@
 {% block titulo %}Artigos de Diego Viana Gomes{% endblock titulo %}
 {% block nav_artigos %} aria-current="page"{% endblock nav_artigos %}
 {% block conteudo %}
+{% set dados = load_data(path="data/apostilas.json") %}
 <h1>Artigos</h1>
 <div class="materias">
-{% for area in section.extra.areas %}
+{% for item in dados.artigos %}
+{% set area = item.nome %}
 {% set_global tem = false %}
 {% for p in section.pages %}{% if p.extra.area == area %}{% set_global tem = true %}{% endif %}{% endfor %}
 {% if tem %}
