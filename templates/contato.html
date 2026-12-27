@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Contato de Diego Viana Gomes{% endblock titulo %}
+{% block nav_contato %} aria-current="page"{% endblock nav_contato %}
+{% block conteudo %}
+<h1>Contato</h1>
+<ul class="contato">
+{% for c in page.extra.contatos %}
+<li><a href="https://{{ c.endereco }}"><b>{{ c.nome }}</b><span>{{ c.endereco }}</span></a></li>
+{% endfor %}
+</ul>
+{% endblock conteudo %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block nav_aulas %} aria-current="page"{% endblock nav_aulas %}
+{% block conteudo %}
+{% set dados = load_data(path="data/apostilas.json") %}
+<h1>Aulas</h1>
+<div class="materias">
+{% for m in dados.materias %}
+<details class="mat"><summary><h2>{{ m.nome }}</h2><span>{{ m.apostilas | length }} {% if m.apostilas | length == 1 %}apostila{% else %}apostilas{% endif %}</span></summary>
+<ul class="lista" id="{{ m.id }}">
+{% for a in m.apostilas %}
+<li><div><h3>{{ a.titulo }}</h3><p>{{ a.descricao }}</p></div>
+<span class="pg">{{ a.paginas }} páginas</span>
+<div class="ac"><a class="bt" href="/pdf/{{ a.slug }}.pdf" aria-label="Ler {{ a.titulo }}">Ler</a><a class="bt" href="/pdf/{{ a.slug }}.pdf" download aria-label="Baixar {{ a.titulo }}">Baixar</a></div>
+{% if a.capitulos | length > 0 %}
+<details><summary>Ver capítulos</summary><ol class="cap">
+{% for c in a.capitulos %}<li><a href="/pdf/{{ a.slug }}.pdf#page={{ c.pagina }}">{{ c.titulo }}<span>{{ c.pagina }}</span></a></li>
+{% endfor %}</ol></details>
+{% endif %}
+</li>
+{% endfor %}
+</ul></details>
+{% endfor %}
+</div>
+{% endblock conteudo %}

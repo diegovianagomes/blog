@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Artigos de Diego Viana Gomes{% endblock titulo %}
+{% block nav_artigos %} aria-current="page"{% endblock nav_artigos %}
+{% block conteudo %}
+<h1>Artigos</h1>
+<ul class="artigos">
+{% for p in section.pages %}
+<li><a href="{{ p.path | safe }}"><h2 lang="{{ p.extra.idioma }}">{{ p.title }}</h2><span>{% if p.extra.idioma == "pt-BR" %}Português{% else %}Inglês{% endif %}</span><span>{{ p.extra.quando }}</span></a></li>
+{% endfor %}
+</ul>
+{% endblock conteudo %}

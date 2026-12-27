@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How I Solved a Markdown and LaTeX Problem</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<div class="folha">
+<header><div class="in">
+<a href="/"><b>Diego Viana Gomes</b></a>
+<nav aria-label="Principal">
+<a href="/artigos/" aria-current="page">Artigos</a>
+<a href="/">Aulas</a>
+<a href="/contato/">Contato</a>
+</nav>
+</div></header>
+<main class="in">
+
+<article lang="en">
+<h1>How I Solved a Markdown and LaTeX Problem</h1>
+<p class="data" lang="pt-BR">jul. 2025</p>
+<h2 id="the-promise-and-the-problem">The Promise and the Problem</h2>
+<p>Every developer who builds a blog or portfolio with Next.js eventually gets here: you want to write your posts in Markdown. It's simple, it's fast, it's universal. My journey began exactly like this. The goal was clear: render <code>.md</code> files as articles on my site, with support for tables and, crucially, mathematical equations in LaTeX. I chose the standard stack for this: <code>remark</code> and <code>remark-html</code>. The basics worked on the first try. Paragraphs, links, lists... all perfect. But upon trying to add a simple table, I hit the first wall: the HTML displayed the raw Markdown code.</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="markdown"><span class="giallo-l"><span>| Header 1 | Header 2 |</span></span>
+<span class="giallo-l"><span>| :------: | :------: |</span></span>
+<span class="giallo-l"><span>| Cell 1 | Cell 2 |</span></span></code></pre><h2 id="the-server-side-battle">The Server-Side Battle</h2>
+<p>The first battle was swift. A bit of research showed me that the core <code>remark</code> doesn't support everything. For tables and other features from the GitHub "dialect" of Markdown, I needed the <code>remark-gfm</code> plugin.</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="typescript"><span class="giallo-l"><span style="color: #D73A49;">import</span><span> remarkGfm</span><span style="color: #D73A49;"> from</span><span style="color: #032F62;"> &#39;remark-gfm&#39;</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #D73A49;">const</span><span style="color: #005CC5;"> processedContent</span><span style="color: #D73A49;"> = await</span><span style="color: #6F42C1;"> remark</span><span>()</span></span>
+<span class="giallo-l"><span>  .</span><span style="color: #6F42C1;">use</span><span>(remarkGfm) </span></span>
+<span class="giallo-l"><span>  .</span><span style="color: #6F42C1;">use</span><span>(html)</span></span>
+<span class="giallo-l"><span>  .</span><span style="color: #6F42C1;">process</span><span>(matterResult.content);</span></span></code></pre>
+<p>The tables rendered beautifully! But the joy was short-lived. When I added my first LaTeX equation (<code>$E=mc^2$</code>), I noticed the side effect: the math was also being displayed as raw text.</p>
+<p>And so the real saga began.</p>
+<h3 id="the-perfect-pipeline-that-didn-t-work">The Perfect Pipeline (That Didn't Work)</h3>
+<p>The logic seemed simple: if tables needed a plugin, math would too. The community recommended the following "dream pipeline":</p>
+<ol>
+<li>
+<p><code>remark-math</code>: To understand the <code>$..$</code> and <code>$$..$$</code> syntax.</p>
+</li>
+<li>
+<p><code>remark-rehype</code>: A "bridge" to convert from <code>remark</code>'s format to <code>rehype</code>'s.</p>
+</li>
+<li>
+<p><code>rehype-katex</code>: To actually render the math into HTML using the KaTeX library.</p>
+</li>
+<li>
+<p><code>rehype-stringify</code>: To convert the final result into an HTML string.</p>
+</li>
+</ol>
+<p>My processing function looked like a work of software engineering art:</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="typescript"><span class="giallo-l"><span style="color: #D73A49;">const</span><span style="color: #005CC5;"> processedContent</span><span style="color: #D73A49;"> = await</span><span style="color: #6F42C1;"> remark</span><span>()</span></span>
+<span class="giallo-l"><span>  .</span><span style="color: #6F42C1;">use</span><span>(remarkGfm)</span></span>
+<span class="giallo-l"><span>  .</span><span style="color: #6F42C1;">use</span><span>(remarkMath)</span></span>
+<span class="giallo-l"><span>  .</span><span style="color: #6F42C1;">use</span><span>(remarkRehype)</span></span>
+<span class="giallo-l"><span>  .</span><span style="color: #6F42C1;">use</span><span>(rehypeKatex)</span></span>
+<span class="giallo-l"><span>  .</span><span style="color: #6F42C1;">use</span><span>(rehypeStringify)</span></span>
+<span class="giallo-l"><span>  .</span><span style="color: #6F42C1;">process</span><span>(matterResult.content);</span></span></code></pre>
+<p>The result? <strong>The page broke.</strong> A fatal server-side error.</p>
+<p>What followed were hours of frustrating debugging. I tried everything:</p>
+<ul>
+<li>
+<p>I changed the plugin order (<code>math</code> before <code>gfm</code>).</p>
+</li>
+<li>
+<p>I forced the installation of compatible package versions, suspecting conflicts.</p>
+</li>
+<li>
+<p>I created a "perfect," absolutely minimal test <code>.md</code> file.</p>
+</li>
+</ul>
+<p>Nothing. The page kept breaking inexplicably, without a clear error message. The problem seemed impossible to solve on the server.</p>
+<h2 id="the-turning-point">The Turning Point</h2>
+<p>This was where a new idea emerged, inspired by how I was already handling syntax highlighting for code blocks:</p>
+<blockquote>
+<p>What if, instead of fighting with the server, we rendered the math on the client?</p>
+</blockquote>
+<p>The strategy changed completely:</p>
+<ol>
+<li>
+<p><strong>Simplify the Server:</strong> Have the build process generate simple HTML, with tables working, but with the LaTeX code left intact as if it were plain text.</p>
+</li>
+<li>
+<p><strong>Delegate to the Browser:</strong> Use JavaScript, in the user's browser, to find that LaTeX code and "draw" it on the screen after the page loads.</p>
+</li>
+</ol>
+<h2 id="the-implementation">The Implementation</h2>
+<p>This new approach worked like magic. Here is the step-by-step of the solution that finally brought peace.</p>
+<h3 id="step-1-simplifying-the-server-lib-article-ts">Step 1: Simplifying the Server (<code>lib/article.ts</code>)</h3>
+<p>The processing function went back to being ridiculously simple. Its only job was to convert basic Markdown and tables.</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="typescript"><span class="giallo-l"><span style="color: #D73A49;">import</span><span> html</span><span style="color: #D73A49;"> from</span><span style="color: #032F62;"> &quot;remark-html&quot;</span><span>;</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">import</span><span> remarkGfm</span><span style="color: #D73A49;"> from</span><span style="color: #032F62;"> &#39;remark-gfm&#39;</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6A737D;">// ...</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">const</span><span style="color: #005CC5;"> processedContent</span><span style="color: #D73A49;"> = await</span><span style="color: #6F42C1;"> remark</span><span>()</span></span>
+<span class="giallo-l"><span>  .</span><span style="color: #6F42C1;">use</span><span>(remarkGfm)</span></span>
+<span class="giallo-l"><span>  .</span><span style="color: #6F42C1;">use</span><span>(html)</span></span>
+<span class="giallo-l"><span>  .</span><span style="color: #6F42C1;">process</span><span>(matterResult.content);</span></span>
+<span class="giallo-l"><span style="color: #6A737D;">// ...</span></span></code></pre><h3 id="step-2-prepping-the-client-article-tsx">Step 2: Prepping the Client (<code>Article.tsx</code>)</h3>
+<p>In the React component that renders the article, I used <code>useEffect</code> to manipulate the DOM after the initial render.</p>
+<p>First, I installed KaTeX in the project: <code>npm install katex</code>.</p>
+<p>Next, I modified the component:</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="typescript"><span class="giallo-l"><span style="color: #032F62;">&quot;use client&quot;</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #D73A49;">import</span><span> { useEffect, useRef }</span><span style="color: #D73A49;"> from</span><span style="color: #032F62;"> &quot;react&quot;</span><span>;</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">import</span><span style="color: #032F62;"> &quot;katex/dist/katex.min.css&quot;</span><span>;</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">import</span><span> renderMathInElement</span><span style="color: #D73A49;"> from</span><span style="color: #032F62;"> &quot;katex/dist/contrib/auto-render&quot;</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #D73A49;">export function</span><span style="color: #6F42C1;"> Article</span><span>({</span><span style="color: #E36209;"> html</span><span> }</span><span style="color: #D73A49;">:</span><span> {</span><span style="color: #E36209;"> html</span><span style="color: #D73A49;">:</span><span style="color: #005CC5;"> string</span><span> }) {</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">  const</span><span style="color: #005CC5;"> articleRef</span><span style="color: #D73A49;"> =</span><span style="color: #6F42C1;"> useRef</span><span>&lt;</span><span style="color: #6F42C1;">HTMLElement</span><span>&gt;(</span><span style="color: #005CC5;">null</span><span>);</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6F42C1;">  useEffect</span><span>(()</span><span style="color: #D73A49;"> =&gt;</span><span> {</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">    const</span><span style="color: #005CC5;"> articleElement</span><span style="color: #D73A49;"> =</span><span> articleRef.current;</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">    if</span><span> (</span><span style="color: #D73A49;">!</span><span>articleElement)</span><span style="color: #D73A49;"> return</span><span>;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6F42C1;">    renderMathInElement</span><span>(articleElement, {</span></span>
+<span class="giallo-l"><span>      delimiters: [</span></span>
+<span class="giallo-l"><span>        { left:</span><span style="color: #032F62;"> &quot;$$&quot;</span><span>, right:</span><span style="color: #032F62;"> &quot;$$&quot;</span><span>, display:</span><span style="color: #005CC5;"> true</span><span> },</span></span>
+<span class="giallo-l"><span>        { left:</span><span style="color: #032F62;"> &quot;$&quot;</span><span>, right:</span><span style="color: #032F62;"> &quot;$&quot;</span><span>, display:</span><span style="color: #005CC5;"> false</span><span> },</span></span>
+<span class="giallo-l"><span>      ],</span></span>
+<span class="giallo-l"><span>      throwOnError:</span><span style="color: #005CC5;"> false</span><span>,</span></span>
+<span class="giallo-l"><span>    });</span></span>
+<span class="giallo-l"><span>  }, [html]);</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #D73A49;">  return</span><span> &lt;</span><span style="color: #6F42C1;">article ref</span><span>={</span><span style="color: #E36209;">articleRef</span><span>}</span><span style="color: #6F42C1;"> dangerouslySetInnerHTML</span><span>={{</span><span style="color: #E36209;"> __html</span><span style="color: #D73A49;">:</span><span style="color: #6F42C1;"> html</span><span> }} /&gt;;</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre><h3 id="the-type-error">The Type Error</h3>
+<p>Of course, it wouldn't be that easy. TypeScript complained, correctly, that it didn't know about the <code>katex/dist/contrib/auto-render</code> module. The solution was the last trick up any TS dev's sleeve: create our own type definition file.</p>
+<p>I created the file <code>src/katex.d.ts</code>:</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="typescript"><span class="giallo-l"><span style="color: #D73A49;">declare module</span><span style="color: #032F62;"> &#39;katex/dist/contrib/auto-render&#39;</span><span> {</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">  const</span><span style="color: #6F42C1;"> renderMathInElement</span><span style="color: #D73A49;">:</span><span> (</span><span style="color: #E36209;">element</span><span style="color: #D73A49;">:</span><span style="color: #6F42C1;"> HTMLElement</span><span>,</span><span style="color: #E36209;"> options</span><span style="color: #D73A49;">?:</span><span style="color: #005CC5;"> any</span><span>)</span><span style="color: #D73A49;"> =&gt;</span><span style="color: #005CC5;"> void</span><span>;</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">  export default</span><span> renderMathInElement;</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>After restarting the development server, everything clicked into place. Tables rendered, code was highlighted, and the LaTeX equations appeared on the screen, perfectly.</p>
+<p>The journey was long, but the lesson was valuable. When one approach (like server-side rendering) proves to be a dead end full of mysterious errors, the best solution isn't always to force the door open, but to find a completely different path. Client-side rendering is a powerful tool, separating concerns and, in this case, making the problem much simpler to solve.</p>
+<p>Debugging can be frustrating, but persistence and the willingness to change strategies are our greatest allies.</p>
+
+</article>
+
+</main>
+<footer><dl class="carimbo">
+<div><dt>Professor</dt><dd>Diego Viana Gomes</dd></div>
+<div><dt>Perfis</dt><dd><a href="https://lattes.cnpq.br/5782142876601584">Lattes</a><a href="https://orcid.org/0009-0007-7290-0349">ORCID</a></dd></div>
+</dl></footer>
+</div>
+</body>
+</html>

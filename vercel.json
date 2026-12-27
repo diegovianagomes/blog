@@ -1,0 +1,53 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/articles",
+      "destination": "/artigos/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/contato/",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/Data_Mining_Aprori_algorithm_and_data_transacrtional_patterns",
+      "destination": "/artigos/apriori/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/Fundamentos_Controle_fluxo",
+      "destination": "/artigos/controle-de-fluxo/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/DS_Basic_Structures_Part1",
+      "destination": "/artigos/data-structures-1/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/DS_Basic_Structures_Part2",
+      "destination": "/artigos/data-structures-2/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/DS_Linked_Lists",
+      "destination": "/artigos/linked-lists/",
+      "permanent": true
+    },
+    {
+      "source": "/articles/Fullstack_Latex_Problem",
+      "destination": "/artigos/markdown-latex/",
+      "permanent": true
+    }
+  ]
+}

@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Site de aulas
 
-## Getting Started
+Site estático com as apostilas e os artigos de Diego Viana Gomes, montado com [Zola](https://www.getzola.org/).
 
-First, run the development server:
+## Publicar uma apostila
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. No Obsidian, abra a nota `UNILAVRAS/Site.md` e acrescente uma linha na matéria:
+   `- [[UNILAVRAS/Pasta/arquivo.pdf|Título]] Descrição curta`
+2. Nesta pasta, rode `.\publicar.cmd --ver` para conferir o site no seu computador.
+3. Rode `.\publicar.cmd`, confira a lista e responda `s`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Só vai ao ar o que está na nota. O comando recusa arquivos fora de `UNILAVRAS`, arquivos que não sejam PDF ou `.tex`
+e qualquer caminho com entregas, trabalhos, avaliações, e-mails ou bancas no nome.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Escrever um artigo
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Crie um arquivo em `artigos/`, seguindo o cabeçalho dos que já existem. Fórmulas entre `$` funcionam.
 
-## Learn More
+## Pastas
 
-To learn more about Next.js, take a look at the following resources:
+- `artigos/` textos dos artigos
+- `templates/` e `static/estilo.css` aparência
+- `content/contato.md` endereços da página Contato
+- `public/` site pronto, que a Vercel serve sem montar nada
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Requisitos: `uv`, `zola` e, para apostilas em `.tex`, `xelatex`.

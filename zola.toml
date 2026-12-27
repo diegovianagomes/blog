@@ -1,0 +1,10 @@
+base_url = "/"
+title = "Diego Viana Gomes"
+default_language = "pt-BR"
+compile_sass = false
+generate_sitemap = false
+generate_robots_txt = false
+skip_content_templating = ["**/*"]
+
+[markdown.highlighting]
+theme = "github-light"

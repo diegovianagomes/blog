@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linked Lists</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<div class="folha">
+<header><div class="in">
+<a href="/"><b>Diego Viana Gomes</b></a>
+<nav aria-label="Principal">
+<a href="/artigos/" aria-current="page">Artigos</a>
+<a href="/">Aulas</a>
+<a href="/contato/">Contato</a>
+</nav>
+</div></header>
+<main class="in">
+
+<article lang="en">
+<h1>Linked Lists</h1>
+<p class="data" lang="pt-BR">set. 2024</p>
+<h2 id="1-linked-lists">1 - linked lists</h2>
+<p>A linked list is a type of data structure in which the elements are not stored in a contiguous location, but are linked together using pointers.</p>
+<p>It forms a series of connected nodes, each of which stores data and the address of the next node.</p>
+<p class="falta">Figure unavailable</p>
+<p>A linked list typically consists of two components</p>
+<ul>
+<li>Data: which holds the current value or data associated with the node.</li>
+<li>Next pointer or Reference: which stores the memory address of the next node in the sequence.</li>
+</ul>
+<p>They have <em>head</em> and <em>tail</em>, they are accessed by the <em>head</em>, which points to the first node in the list.</p>
+<p>The last node in the list points to a <em>Null</em> or <em>nullptr</em> element, indicating the end of the list, this node is known as a <em>tail node</em>.</p>
+<p>The reason why linked lists are preferable to arrays is because they are easier to insert and delete.</p>
+<h3 id="1-1-simple-chained-list">1.1 Simple Chained List</h3>
+<p>In a single linked list, each node has a reference to the next node in the sequence. Passing is done in a direct direction.</p>
+<p>Let's use everyday tasks as examples:</p>
+<p class="falta">Figure unavailable</p>
+<p>Each node represents a task for the day and the arrows on the nodes represent the order of the tasks.
+The start of the day is <em>head</em> which points to the first task of the day and the end of the day is <em>null</em>.
+With practical applications in mind, there is flexibility because it is easy to add and remove tasks at any point in the day, yet the tasks follow a natural order, reflecting the structure of the linked list.</p>
+<p class="falta">Figure unavailable</p>
+<p>Without thinking about insertions or additions, we can implement our DailyRoutine as follows:</p>
+<p>We need to create a class for the Tasks node, which will have the task of the day the pointer to the next task:</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="python"><span class="giallo-l"><span style="color: #D73A49;">class</span><span style="color: #6F42C1;"> Task</span><span>:</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> def</span><span style="color: #005CC5;"> __init__</span><span>(self, name):</span></span>
+<span class="giallo-l"><span style="color: #005CC5;"> self</span><span>.name</span><span style="color: #D73A49;"> =</span><span> name</span></span>
+<span class="giallo-l"><span style="color: #005CC5;"> self</span><span>.next</span><span style="color: #D73A49;"> =</span><span style="color: #005CC5;"> None</span></span></code></pre>
+<p>Now let's create our Daily Routine class where we'll manage the sequence of tasks.</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="python"><span class="giallo-l"><span style="color: #D73A49;">class</span><span style="color: #6F42C1;"> RotinaDisaria</span><span>:</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> def</span><span style="color: #005CC5;"> __init__</span><span>(self):</span></span>
+<span class="giallo-l"><span style="color: #005CC5;"> self</span><span>.inicio</span><span style="color: #D73A49;"> =</span><span style="color: #005CC5;"> None</span></span></code></pre>
+<p>Within this class we will define two functions and the first is the creation of tasks and the connection between them, note that in the connection we have the name of the task and the pointer <em>&lt;nameTask.pointer&gt;</em>:</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="python"><span class="giallo-l"><span style="color: #D73A49;"> def</span><span style="color: #6F42C1;"> createTask</span><span>(self):</span></span>
+<span class="giallo-l"><span style="color: #6A737D;">        # Creates the tasks</span></span>
+<span class="giallo-l"><span> start_of_day</span><span style="color: #D73A49;"> =</span><span> Task(</span><span style="color: #032F62;">&quot;Start of day&quot;</span><span>)</span></span>
+<span class="giallo-l"><span> wake up</span><span style="color: #D73A49;"> =</span><span> Task(</span><span style="color: #032F62;">&quot;Wake up&quot;</span><span>)</span></span>
+<span class="giallo-l"><span> drink_coffee</span><span style="color: #D73A49;"> =</span><span> Task(</span><span style="color: #032F62;">&quot;Drink coffee&quot;</span><span>)</span></span>
+<span class="giallo-l"><span> meeting</span><span style="color: #D73A49;"> =</span><span> Task(</span><span style="color: #032F62;">&quot;Meeting&quot;</span><span>)</span></span>
+<span class="giallo-l"><span> lunch</span><span style="color: #D73A49;"> =</span><span> Task(</span><span style="color: #032F62;">&quot;Lunch&quot;</span><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6A737D;">        # Connect the tasks</span></span>
+<span class="giallo-l"><span style="color: #005CC5;"> self</span><span>.start</span><span style="color: #D73A49;"> =</span><span> start_of_day</span></span>
+<span class="giallo-l"><span> start_of_day.next</span><span style="color: #D73A49;"> =</span><span> wake up</span></span>
+<span class="giallo-l"><span> wake up.next</span><span style="color: #D73A49;"> =</span><span> drink_coffee</span></span>
+<span class="giallo-l"><span> drink_coffee.next</span><span style="color: #D73A49;"> =</span><span> meeting</span></span>
+<span class="giallo-l"><span> meeting.next</span><span style="color: #D73A49;"> =</span><span> lunch</span></span></code></pre>
+<p>The second definition to be made will be the action of showing the tasks</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="python"><span class="giallo-l"><span style="color: #D73A49;">def</span><span style="color: #6F42C1;"> showTask</span><span>(self):</span></span>
+<span class="giallo-l"><span> current_task</span><span style="color: #D73A49;"> =</span><span style="color: #005CC5;"> self</span><span>.start</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> while</span><span> current_task:</span></span>
+<span class="giallo-l"><span style="color: #005CC5;"> print</span><span>(current_task.name)</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> if</span><span> current_task.next:</span></span>
+<span class="giallo-l"><span style="color: #005CC5;"> print</span><span>(</span><span style="color: #032F62;">&quot;|&quot;</span><span>)</span></span>
+<span class="giallo-l"><span> current_task</span><span style="color: #D73A49;"> =</span><span> current_task.next</span></span></code></pre>
+<p>Which can be implemented with the commands below:</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="python"><span class="giallo-l"><span>routine</span><span style="color: #D73A49;"> =</span><span> DailyRoutine()</span></span>
+<span class="giallo-l"><span>routine.createTask()</span></span>
+<span class="giallo-l"><span>routine.showTask()</span></span></code></pre>
+<p>As I said about flexibility, we can implement the action of adding a task. I won't worry about its position, we'll just add it</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="python"><span class="giallo-l"><span style="color: #D73A49;"> def</span><span style="color: #6F42C1;"> add_task</span><span>(self, task_name):</span></span>
+<span class="giallo-l"><span> new_task</span><span style="color: #D73A49;"> =</span><span> Task(task_name)</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> if</span><span style="color: #005CC5;"> self</span><span>.start</span><span style="color: #D73A49;"> is</span><span style="color: #005CC5;"> None</span><span>:</span></span>
+<span class="giallo-l"><span style="color: #005CC5;"> self</span><span>.start</span><span style="color: #D73A49;"> =</span><span> new_task</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> else</span><span>:</span></span>
+<span class="giallo-l"><span> current_task</span><span style="color: #D73A49;"> =</span><span style="color: #005CC5;"> self</span><span>.start</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> while</span><span> current_task.next:</span></span>
+<span class="giallo-l"><span> current_task</span><span style="color: #D73A49;"> =</span><span> current_task.next</span></span>
+<span class="giallo-l"><span> current_task.next</span><span style="color: #D73A49;"> =</span><span> new_task</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #005CC5;">print</span><span>(</span><span style="color: #032F62;">&quot;</span><span style="color: #005CC5;">\n</span><span style="color: #032F62;">&gt;&gt;Adding new task &#39;Exercise&#39;&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>routine.add_task(</span><span style="color: #032F62;">&quot;Exercise&quot;</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">print</span><span>(</span><span style="color: #032F62;">&quot;</span><span style="color: #005CC5;">\n</span><span style="color: #032F62;">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span>routine.show_routine()</span></span></code></pre>
+</article>
+
+</main>
+<footer><dl class="carimbo">
+<div><dt>Professor</dt><dd>Diego Viana Gomes</dd></div>
+<div><dt>Perfis</dt><dd><a href="https://lattes.cnpq.br/5782142876601584">Lattes</a><a href="https://orcid.org/0009-0007-7290-0349">ORCID</a></dd></div>
+</dl></footer>
+</div>
+</body>
+</html>

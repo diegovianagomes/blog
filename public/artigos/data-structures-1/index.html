@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Basic Data Structures - Part 1</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<div class="folha">
+<header><div class="in">
+<a href="/"><b>Diego Viana Gomes</b></a>
+<nav aria-label="Principal">
+<a href="/artigos/" aria-current="page">Artigos</a>
+<a href="/">Aulas</a>
+<a href="/contato/">Contato</a>
+</nav>
+</div></header>
+<main class="in">
+
+<article lang="en">
+<h1>Basic Data Structures - Part 1</h1>
+<p class="data" lang="pt-BR">set. 2024</p>
+<h2 id="1-linear-data-structure">1 - Linear Data Structure</h2>
+<p>Sequence of data organized linearly or sequentially, where each element is added to its previous and next adjacents</p>
+<h3 id="1-1-static-data-structure">1.1 - Static Data Structure</h3>
+<p>What defines a static structure is that it has a fixed memory size and is easier to access.</p>
+<h4 id="1-1-1-array">1.1.1 - Array</h4>
+<p>An #Array is a series or list of variables in the memory block that have the same name and the same data type, but are differentiated with special numbers called #subscripts, also called #index. The index is a number that indicates the position of the item.
+For example, it can represent an employee ID list or a price list for items for sale</p>
+<p class="falta">Figure unavailable</p>
+<p>It is widely used in various applications, such as:</p>
+<ul>
+<li>Storing data for processing</li>
+<li>Implementation of data structures such as #Filas and #Pilas</li>
+<li>Representing data in tables and arrays</li>
+<li>Creating dynamic data structures such as Chained lists and Trees</li>
+</ul>
+<h4 id="1-1-1-1-array-types">1.1.1.1 - Array types</h4>
+<p>1-dimensional Array
+Storing only one row of elements</p>
+<p>Multi-dimensional Array
+Stores multiple rows of elements.</p>
+<h4 id="1-1-1-2-operations">1.1.1.2 - Operations</h4>
+<p>Transversal
+Visiting each element of an array in a specific order:</p>
+<ul>
+<li>Sequential:
+Where each element is traversed in order first to last</li>
+</ul>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="python"><span class="giallo-l"><span style="color: #D73A49;">def</span><span style="color: #6F42C1;"> transversal_sequential</span><span>(array):</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> for</span><span> element</span><span style="color: #D73A49;"> in</span><span> array</span></span>
+<span class="giallo-l"><span style="color: #005CC5;"> print</span><span>(element)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>arr</span><span style="color: #D73A49;"> =</span><span> [</span><span style="color: #005CC5;">1</span><span>,</span><span style="color: #005CC5;"> 2</span><span>,</span><span style="color: #005CC5;"> 3</span><span>,</span><span style="color: #005CC5;"> 4</span><span>,</span><span style="color: #005CC5;"> 5</span><span>,</span><span style="color: #005CC5;"> 6</span><span>]</span></span>
+<span class="giallo-l"><span>transversal_sequential(arr)</span></span></code></pre>
+<ul>
+<li>Reverse:
+Where each element is traversed in order from last to first</li>
+</ul>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="python"><span class="giallo-l"><span style="color: #D73A49;">def</span><span style="color: #6F42C1;"> transversal_reversa</span><span>(array):</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> for</span><span> element</span><span style="color: #D73A49;"> in</span><span> array[::</span><span style="color: #D73A49;">-</span><span style="color: #005CC5;">1</span><span>]:</span></span>
+<span class="giallo-l"><span style="color: #005CC5;"> print</span><span>(element)</span></span>
+<span class="giallo-l"><span>arr</span><span style="color: #D73A49;"> =</span><span> [</span><span style="color: #005CC5;">1</span><span>,</span><span style="color: #005CC5;"> 2</span><span>,</span><span style="color: #005CC5;"> 3</span><span>,</span><span style="color: #005CC5;"> 4</span><span>,</span><span style="color: #005CC5;"> 5</span><span>,</span><span style="color: #005CC5;"> 6</span><span>]</span></span>
+<span class="giallo-l"><span>transversal_reversa(arr)</span></span></code></pre>
+<ul>
+<li>Insertion:
+Adding a new element to the array at a specific index</li>
+</ul>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="python"><span class="giallo-l"><span style="color: #D73A49;">def</span><span style="color: #6F42C1;"> insert</span><span>(array, element, position):</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> if</span><span> position</span><span style="color: #D73A49;"> &lt;</span><span style="color: #005CC5;"> 0</span><span style="color: #D73A49;"> or</span><span> position</span><span style="color: #D73A49;"> &gt;</span><span style="color: #005CC5;"> len</span><span>(array):</span></span>
+<span class="giallo-l"><span style="color: #005CC5;"> print</span><span>(</span><span style="color: #032F62;">&quot;Invalid position&quot;</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> else</span><span>:</span></span>
+<span class="giallo-l"><span> array.insert(position, element)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>arr</span><span style="color: #D73A49;"> =</span><span> [</span><span style="color: #005CC5;">1</span><span>,</span><span style="color: #005CC5;"> 2</span><span>,</span><span style="color: #005CC5;"> 3</span><span>,</span><span style="color: #005CC5;"> 4</span><span>,</span><span style="color: #005CC5;"> 5</span><span>,</span><span style="color: #005CC5;"> 6</span><span>]</span></span>
+<span class="giallo-l"><span>insert(arr,</span><span style="color: #005CC5;"> 10</span><span>,</span><span style="color: #005CC5;"> 3</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">print</span><span>(arr)</span></span></code></pre>
+<ul>
+<li>Deletion:
+Removing an array element from a specific index</li>
+</ul>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="python"><span class="giallo-l"><span style="color: #D73A49;">def</span><span style="color: #6F42C1;"> remove</span><span>(array, index):</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> if</span><span> index</span><span style="color: #D73A49;"> &lt;</span><span style="color: #005CC5;"> 0</span><span style="color: #D73A49;"> or</span><span> index</span><span style="color: #D73A49;"> &gt;=</span><span style="color: #005CC5;"> len</span><span>(array):</span></span>
+<span class="giallo-l"><span style="color: #005CC5;"> print</span><span>(</span><span style="color: #032F62;">&quot;Invalid index&quot;</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> else</span><span>:</span></span>
+<span class="giallo-l"><span> array.pop(index)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>arr</span><span style="color: #D73A49;"> =</span><span> [</span><span style="color: #005CC5;">1</span><span>,</span><span style="color: #005CC5;"> 2</span><span>,</span><span style="color: #005CC5;"> 3</span><span>,</span><span style="color: #005CC5;"> 4</span><span>,</span><span style="color: #005CC5;"> 5</span><span>,</span><span style="color: #005CC5;"> 6</span><span>]</span></span>
+<span class="giallo-l"><span>remove(arr,</span><span style="color: #005CC5;"> 2</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">print</span><span>(arr)</span></span></code></pre>
+<ul>
+<li>Search:
+Finding the index of an array element</li>
+</ul>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="python"><span class="giallo-l"><span style="color: #D73A49;">def</span><span style="color: #6F42C1;"> search</span><span>(array, value):</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> for</span><span> i</span><span style="color: #D73A49;"> in</span><span style="color: #005CC5;"> range</span><span>(</span><span style="color: #005CC5;">len</span><span>(array)):</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> if</span><span> array[i]</span><span style="color: #D73A49;"> ==</span><span> value:</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> return</span><span> i</span></span>
+<span class="giallo-l"><span style="color: #D73A49;"> return -</span><span style="color: #005CC5;">1</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>arr</span><span style="color: #D73A49;"> =</span><span> [</span><span style="color: #005CC5;">1</span><span>,</span><span style="color: #005CC5;"> 2</span><span>,</span><span style="color: #005CC5;"> 3</span><span>,</span><span style="color: #005CC5;"> 4</span><span>,</span><span style="color: #005CC5;"> 5</span><span>,</span><span style="color: #005CC5;"> 6</span><span>]</span></span>
+<span class="giallo-l"><span>indice</span><span style="color: #D73A49;"> =</span><span> search(arr,</span><span style="color: #005CC5;"> 4</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">if</span><span> indice</span><span style="color: #D73A49;"> != -</span><span style="color: #005CC5;">1</span><span>:</span></span>
+<span class="giallo-l"><span style="color: #005CC5;"> print</span><span>(</span><span style="color: #D73A49;">f</span><span style="color: #032F62;">&quot;Value found at position </span><span style="color: #005CC5;">{</span><span>indice</span><span style="color: #005CC5;">}</span><span style="color: #032F62;">&quot;</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">else</span><span>:</span></span>
+<span class="giallo-l"><span style="color: #005CC5;"> print</span><span>(</span><span style="color: #032F62;">&quot;Value not found&quot;</span><span>)</span></span></code></pre>
+</article>
+
+</main>
+<footer><dl class="carimbo">
+<div><dt>Professor</dt><dd>Diego Viana Gomes</dd></div>
+<div><dt>Perfis</dt><dd><a href="https://lattes.cnpq.br/5782142876601584">Lattes</a><a href="https://orcid.org/0009-0007-7290-0349">ORCID</a></dd></div>
+</dl></footer>
+</div>
+</body>
+</html>
